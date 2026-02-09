@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Circuit Presentation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-border"></div>
+
+  <div class="presentation-container">
+    <div class="nav-hint">
+      <!-- <span>"Wires carry electricity, but engineers carry innovation"</span> -->
+      <span>"Switches face the sparks, but engineers spark the solutions."</span>
+
+    </div>
+    <div class="circle-transition circle-transition--hidden"></div>
+
+    <!-- Slide 1: Welcome -->
+    <section class="slide active" data-slide="1">
+      <div class="cloud-bg"></div>
+      <div class="slide-inner">
+        <div class="circuit-lines circuit-lines--top"></div>
+        <div class="circuit-lines circuit-lines--bottom"></div>
+
+        <h1 class="welcome-heading">
+          <span id="welcome-letters" aria-label="Welcome to our presentation"></span>
+        </h1>
+        <p class="subtitle">Failure Analysis of Injera Mitad Switch | Understanding Causes and Engineering Solutions</p>
+        <div class="figure-image-placeholder">
+              <!-- <span class="figure-icon">🖼️</span> -->
+              <!-- <span class="figure-text"><img class="figure-text1" src="./mitad.png" alt=""></span> -->
+            </div>
+      </div>
+    </section>
+
+    <!-- Slide 2: Objectives -->
+    <section class="slide" data-slide="2">
+      <div class="cloud-bg"></div>
+      <div class="slide-inner">
+        <h2 class="slide-title">Objectives</h2>
+        <div class="card-grid">
+          <article class="card">
+            <div class="card-icon">⚡</div>
+            <h3>Electrical Modeling</h3>
+            <p>To model the Injera Mitad appliance electrically, including the heating coil, wiring, and two-pole switch, for accurate analysis of current and voltage behavior.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🔌</div>
+            <h3>Failure Analysis</h3>
+            <p>identify and analyze the main electrical and thermal causes of frequent switch failure, including inrush current, inductive transients, arcing, and contact heating</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">📈</div>
+            <h3>Engineering Solutions</h3>
+            <p>To propose practical, low-cost solutions (like NTC thermistors and RC snubbers) that reduce electrical and thermal stress and enhance switch reliability and appliance safety.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3: Introduction to Main Concepts -->
+    <section class="slide" data-slide="3">
+      <div class="cloud-bg"></div>
+      <div class="slide-inner">
+        <h2 class="slide-title">Introduction to Main Concepts</h2>
+        <div class="intro-layout">
+          <div class="intro-text">
+            <p>
+             The Injera Mitad, a common Ethiopian appliance with a
+              resistive coil and double-pole switch, often suffers
+               switch failures due to high inrush currents and inductive 
+               voltage spikes. 
+                These stresses cause arcing, contact erosion, 
+               and overheating. This project models the Mitad electrically, 
+               analyzes its behavior, and proposes practical solutions to improve 
+               switch reliability and safety.
+            </p>
+          </div>
+          <div class="intro-avatar-wrapper">
+            <div class="avatar-orbit">
+              <div class="avatar-split avatar-split--left"></div>
+              <div class="avatar-split avatar-split--right"></div>
+              <div class="avatar-image"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4: Figure – Circuit Diagram -->
+    <section class="slide" data-slide="4">
+      <div class="cloud-bg"></div>
+      <div class="slide-inner">
+        <h2 class="slide-title">Representative Circuit Diagram</h2>
+        <article class="figure-card">
+          <div class="figure-visual">
+            <div class="figure-label">Fig. 1.1</div>
+            <div class="figure-image-placeholder">
+              <!-- <span class="figure-icon">🖼️</span> -->
+              <span class="figure-text"><img class="figure-text" src="./p1.jpg" alt=""></span>
+            </div>
+          </div>
+          <p class="figure-caption">
+            Fig. 1.1 – Simplified circuit diagram .
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Slide 5: Styled Table -->
+    <section class="slide" data-slide="5">
+      <div class="cloud-bg"></div>
+      <div class="slide-inner">
+        <h2 class="slide-title">Analysis of Inductance in System Elements</h2>
+        <div class="table-wrapper">
+          <table class="spec-table" aria-label="Key circuit parameters">
+            <thead>
+              <tr>
+                <th><span class="th-icon">📊</span> Element</th>
+                <th><span class="th-icon">🔣</span> Inductance Present?</th>
+                <th><span class="th-icon">📐</span> Keep or Ignore?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+            <td><span class="bullet-dot"></span> Power station generator</td>
+            <td>Yes (large)</td>
+            <td>Ignore</td>
+          </tr>
+          <tr>
+            <td><span class="bullet-dot"></span> Transmission lines</td>
+            <td>Yes (distributed)</td>
+            <td>Ignore</td>
+          </tr>
+          <tr>
+            <td><span class="bullet-dot"></span> Distribution transformer</td>
+            <td>Yes (leakage, magnetizing)</td>
+            <td>Ignore</td>
+          </tr>
+          <tr>
+            <td><span class="bullet-dot"></span> Household wiring</td>
+            <td>Yes (tiny)</td>
+            <td>Ignore</td>
+          </tr>
+          <tr>
+            <td><span class="bullet-dot"></span> Injera Mitad heating coil</td>
+            <td>Yes (coil inductance)</td>
+            <td>Keep</td>
+          </tr>
+          <tr>
+            <td><span class="bullet-dot"></span> Ground wire</td>
+            <td>Not relevant</td>
+            <td>Ignore</td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 6: Steady-State & Thevenin -->
+    <section class="slide" data-slide="6">
+      <div class="cloud-bg"></div>
+      <div class="slide-inner">
+        <h2 class="slide-title">Steady-State &amp; Thevenin Analysis</h2>
+        <p class="body-paragraph">
+         The Injera Mitad can be modeled using Thevenin's theorem at the household watt meter. 
+      This helps in analyzing steady-state voltage, current, and power across the heating coil and switch. 
+      Evaluating these parameters allows understanding of stress and reliability of the switch.
+        </p>
+        <div class="formula-grid">
+          <article class="formula-card">
+            <div class="formula-icon">🧮</div>
+            <p>V<sub>th</sub> = 230v<sub>given</sub></p>
+          </article>
+          <article class="formula-card">
+            <div class="formula-icon">Σ</div>
+            <p>R<sub>th</sub> = 0.6 + j0.01 Ω<sub></p>
+          </article>
+          <article class="formula-card">
+            <div class="formula-icon">📐</div>
+            <p>Frequency:<sub></sub> = 50Hz</p>
+          </article>
+          <article class="formula-card">
+            <div class="formula-icon">🔁</div>
+            <p>R<sub>switch</sub> = 0.04</p>
+          </article>
+          <article class="formula-card">
+            <div class="formula-icon">🔁</div>
+            <p>R_coil =17.6 Ω</p>
+          </article>
+          <article class="formula-card">
+            <div class="formula-icon">🔁</div>
+            <p>R_indactance =2(pi)fL=( 0.06 Ω)</p>
+          </article>
+          <article class="formula-card">
+            <div class="formula-icon">🔁</div>
+            <p>R_load =17.64+0.06j</p>
+          </article>
+          <article class="formula-card">
+            <div class="formula-icon">🔌</div>
+            <p> Z<sub>total</sub> = 18.24 + j0.07 Ω</p>
+          </article>
+          
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 7: Summary Values + Image -->
+    <section class="slide" data-slide="7">
+      <div class="cloud-bg"></div>
+      <div class="slide-inner">
+        <h2 class="slide-title">Summary of Key Values</h2>
+        <div class="summary-layout">
+          <ul class="summary-list">
+            <li><span class="bullet-dot"></span> Thevenin voltage: V<sub>th</sub> = 230 V RMS</li>
+            <li><span class="bullet-dot"></span> Thevenin impedance: Z<sub>th</sub> = 0.6 + j0.01 Ω</li>
+            <li><span class="bullet-dot"></span> Total series impedance including Mitad & switch: Z<sub>total</sub> ≈ 18.24 + j0.07 Ω</li>
+            <li><span class="bullet-dot"></span> Steady-state current: I ≈ 12.6 A RMS</li>
+            <!-- <li><span class="bullet-dot"></span> Safety margins with respect to device ratings</li> -->
+          </ul>
+          <div class="summary-image-box">
+            <div class="summary-image-icon">📊</div>
+            <img src="./theven.png">
+            <p class="summary-image-text">Thevenin equivalent.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 8: Steady-State Operation -->
+    <section class="slide" data-slide="8">
+      <div class="cloud-bg"></div>
+      <div class="slide-inner">
+        <h2 class="slide-title">Steady-State Operation</h2>
+        <div class="text-box-grid">
+          <article class="text-box">
+            <div class="text-box-icon">⚙️</div>
+            <h3>current value</h3>
+            <p>When an Injera Mitad is switched ON, its cold heating element has much lower resistance, causing a large inrush current—often nearly twice the normal operating current.</p>
+          </article>
+          <article class="text-box">
+            <div class="text-box-icon">🌐</div>
+            <h3>power rate</h3>
+            <p>This high current flows through the switch contacts, producing intense heating and transient arcing due to rapid current changes, which can soften, pit, or even weld the contacts</p>
+          </article>
+          <article class="text-box">
+            <div class="text-box-icon">🛡️</div>
+            <h3>Effect on switch</h3>
+            <p>Because most Mitad switches are not designed to handle repeated inrush currents, this leads over time to melted switches, stuck contacts, and eventual failure..</p>
+          </article>
+        </div>
+        <div class="formula-strip">
+          <div class="formula-strip-icon">📘</div>
+          <p>
+            When an Injera Mitad is switched ON, the low cold resistance causes a large inrush current that overheats and arcs across the switch contacts, gradually damaging them and leading to switch failure.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 9: Inrush & Transient Analysis
+    <section class="slide" data-slide="9">
+      <div class="cloud-bg"></div>
+      <div class="slide-inner">
+        <h2 class="slide-title">Inrush Current</h2>
+        <div class="vertical-card-column">
+          <article class="vertical-card">
+            <div class="vertical-icon">⏱️</div>
+            <h3>Inrush Profile</h3>
+            <ul>
+              <li><span class="bullet-dot"></span> Short‑duration current spike at energization</li>
+              <li><span class="bullet-dot"></span> Strongly dependent on switching angle and load</li>
+            </ul>
+          </article>
+          <article class="vertical-card">
+            <div class="vertical-icon">📉</div>
+            <h3>Transient Decay</h3>
+            <ul>
+              <li><span class="bullet-dot"></span> Exponential decay set by L/R and R/C time constants</li>
+              <li><span class="bullet-dot"></span> Determines stress on switches and components</li>
+            </ul>
+          </article>
+          <article class="vertical-card">
+            <div class="vertical-icon">🧪</div>
+            <h3>Design Summary</h3>
+            <ul>
+              <li><span class="bullet-dot"></span> Compare inrush peaks to allowable ratings</li>
+              <li><span class="bullet-dot"></span> Use snubbers / NTCs / soft‑start to limit stress</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section> -->
+
+    <!-- Slide 10: Switch Failure Mechanisms -->
+    <section class="slide" data-slide="10">
+      <div class="cloud-bg"></div>
+      <div class="slide-inner">
+        <h2 class="slide-title">Switch Failure Mechanisms</h2>
+        <div class="failure-grid">
+          <article class="failure-item">
+            <div class="failure-avatar">
+              <span>⚡</span>
+            </div>
+            <div class="failure-text">
+              <h3>Excessive inrush current</h3>
+              <p>High peak current drives contacts beyond their thermal and mechanical limits.</p>
+            </div>
+          </article>
+          <article class="failure-item">
+            <div class="failure-avatar">
+              <span>🔥</span>
+            </div>
+            <div class="failure-text">
+              <h3>Contact arcing during opening</h3>
+              <p>Interrupting inductive loads generates arcs that erode and weld contact surfaces.</p>
+            </div>
+          </article>
+          <article class="failure-item">
+            <div class="failure-avatar">
+              <span>🌡️</span>
+            </div>
+            <div class="failure-text">
+              <h3>Localized heating</h3>
+              <p>Poor contact resistance causes hot‑spots, discoloration, and eventual failure.</p>
+            </div>
+          </article>
+          <article class="failure-item">
+            <div class="failure-avatar">
+              <span>⚙️</span>
+            </div>
+            <div class="failure-text">
+              <h3>Poor switch rating</h3>
+              <p>Using underrated switches for inrush or steady‑state currents accelerates wear.</p>
+            </div>
+          </article>
+          <article class="failure-item">
+            <div class="failure-avatar">
+              <span>💡</span>
+            </div>
+            <div class="failure-text">
+              <h3>Indicator lamp effect</h3>
+              <p>Internal lamps or neon indicators can create leakage paths and mis‑triggering.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="slide" data-slide="7">
+      <div class="cloud-bg"></div>
+      <div class="slide-inner">
+        <h2 class="slide-title">Engineering Solution</h2>
+        <div class="summary-layout">
+          <ul class="summary-list">
+            <li><span class="bullet-dot"></span>An NTC thermistor limits inrush current at switch‑on by starting with high resistance and then dropping to low resistance as it heats, thereby reducing stress on switch contacts and extending appliance life. </li>
+            
+            <!-- <li><span class="bullet-dot"></span> Safety margins with respect to device ratings</li> -->
+          </ul>
+          <div class="summary-image-box">
+            <div class="summary-image-icon">📊</div>
+            <img class="npn" src="./npn.png">
+            <p class="summary-image-text"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="slide" data-slide="7">
+      <div class="cloud-bg"></div>
+      <div class="slide-inner">
+        <h2 class="slide-title">Engineering Solution</h2>
+        <div class="summary-layout">
+          <ul class="summary-list">
+            <li><span class="bullet-dot"></span> An RC snubber across a switch absorbs inductive voltage spikes and dissipates energy, preventing arcing and extending switch life</li>
+           
+            <!-- <li><span class="bullet-dot"></span> Safety margins with respect to device ratings</li> -->
+          </ul>
+          <div class="summary-image-box">
+            <div class="summary-image-icon">📊</div>
+            <img class="npn" src="./rl.png">
+            <p class="summary-image-text">Thevenin equivalent.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Slide 11: Thank You -->
+    <section class="slide" data-slide="11">
+      <div class="cloud-bg"></div>
+      <div class="slide-inner thankyou-inner">
+        <div class="thankyou-orbit">
+          <div class="thankyou-ring thankyou-ring--outer"></div>
+          <div class="thankyou-ring thankyou-ring--inner"></div>
+          <div class="thankyou-core">
+            <div class="thankyou-icon">🔋</div>
+            <h2 class="thankyou-title">Thank You</h2>
+            <!-- <p class="thankyou-subtitle"> for coming with us.</p> -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Controls -->
+    <div class="controls">
+      <button id="prevBtn" class="control-btn">◀ Prev</button>
+      <div class="dots" aria-label="Slide indicators">
+        <button class="dot active" data-target="1"></button>
+        <button class="dot" data-target="2"></button>
+        <button class="dot" data-target="3"></button>
+        <button class="dot" data-target="4"></button>
+        <button class="dot" data-target="5"></button>
+        <button class="dot" data-target="6"></button>
+        <button class="dot" data-target="7"></button>
+        <button class="dot" data-target="8"></button>
+        <button class="dot" data-target="9"></button>
+        <button class="dot" data-target="10"></button>
+        <button class="dot" data-target="11"></button>
+      </div>
+      <button id="nextBtn" class="control-btn">Next ▶</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

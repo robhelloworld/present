@@ -1,0 +1,1063 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top, #14ffa1 0, #020309 55%, #000000 100%);
+  color: #f7f9ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.page-border {
+  position: fixed;
+  inset: 1.5rem;
+  border-radius: 24px;
+  border: 3px solid rgba(0, 255, 255, 0.29);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.9),
+    0 30px 80px rgba(0, 0, 0, 0.95),
+    0 0 90px rgba(0, 255, 214, 0.7);
+  pointer-events: none;
+}
+
+.presentation-container {
+  position: relative;
+  width: min(1120px, 100vw - 4rem);
+  height: min(640px, 100vh - 4rem);
+  background: radial-gradient(circle at top left, #10182b 0, #050814 45%, #020309 100%);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow:
+    0 32px 90px rgba(0, 0, 0, 0.95),
+    0 0 64px rgba(0, 0, 0, 0.9);
+}
+
+.circle-transition {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 0, #00ffd6 0, #001018 65%);
+  transform: translateX(-50%) scale(0);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 20;
+  transition:
+    transform 0.8s cubic-bezier(0.19, 1, 0.22, 1),
+    opacity 0.6s ease-out;
+}
+
+.circle-transition--hidden {
+  opacity: 0;
+  transform: translateX(-50%) scale(0);
+}
+
+.circle-transition--expand {
+  opacity: 1;
+  transform: translateX(-50%) scale(40);
+}
+
+.circle-transition--fade {
+  opacity: 0;
+}
+
+.nav-hint {
+  position: absolute;
+  top: 14px;
+  right: 20px;
+  z-index: 10;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(244, 246, 252, 0.9);
+  background: rgba(6, 11, 26, 0.9);
+  padding: 6px 10px;
+  border-radius: 999px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 255, 214, 0.8);
+}
+
+.cloud-bg {
+  position: absolute;
+  inset: -15%;
+  background-image:
+    radial-gradient(circle at 12% 4%, rgba(255, 255, 255, 0.2) 0, transparent 55%),
+    radial-gradient(circle at 82% 0, rgba(107, 120, 143, 0.4) 0, transparent 60%),
+    radial-gradient(circle at 40% 110%, rgba(255, 255, 255, 0.18) 0, transparent 65%);
+  opacity: 0.7;
+  mix-blend-mode: normal;
+  filter: blur(20px);
+  pointer-events: none;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  padding: 72px 80px 96px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  opacity: 0;
+  transform: translateX(40px) scale(0.97);
+  filter: blur(4px);
+  transition:
+    opacity 0.7s cubic-bezier(0.19, 1, 0.22, 1),
+    transform 0.7s cubic-bezier(0.19, 1, 0.22, 1),
+    filter 0.7s ease;
+  pointer-events: none;
+}
+
+.slide.active {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+  filter: blur(0);
+  pointer-events: auto;
+}
+
+.slide.exit-left {
+  opacity: 0;
+  transform: translateX(-60px) scale(0.95) rotateY(-4deg);
+  filter: blur(6px);
+}
+
+.slide.exit-right {
+  opacity: 0;
+  transform: translateX(60px) scale(0.95) rotateY(4deg);
+  filter: blur(6px);
+}
+
+.slide-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.circuit-lines {
+  position: absolute;
+  left: -40px;
+  right: -40px;
+  height: 110px;
+  opacity: 0.4;
+  background-image: linear-gradient(
+      to right,
+      transparent 0,
+      rgba(191, 196, 206, 0.9) 12%,
+      rgba(191, 196, 206, 0) 25%,
+      rgba(255, 255, 255, 0) 75%,
+      rgba(255, 255, 255, 0.7) 90%,
+      transparent 100%
+    );
+  background-size: 220% 2px;
+  background-repeat: no-repeat;
+  background-position: 0 50%;
+  filter: drop-shadow(0 0 14px rgba(132, 139, 155, 0.85));
+  animation: circuitSweep 5s linear infinite;
+}
+
+.circuit-lines--top {
+  top: -10px;
+}
+
+.circuit-lines--bottom {
+  bottom: -10px;
+  transform: scaleY(-1);
+}
+
+@keyframes circuitSweep {
+  0% {
+    background-position: 0 50%;
+  }
+  100% {
+    background-position: 220% 50%;
+  }
+}
+
+.welcome-heading {
+  font-size: clamp(2.8rem, 5vw, 3.4rem);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+  color: #ffffff;
+  text-shadow:
+    0 0 18px rgba(0, 0, 0, 0.95),
+    0 0 26px rgba(0, 0, 0, 0.85);
+  min-height: 3.4rem;
+}
+
+#welcome-letters {
+  display: inline-block;
+  border-radius: 14px;
+  padding: 16px 20px;
+  background: radial-gradient(circle at 0 0, rgba(255, 255, 255, 0.08), transparent 55%),
+    rgba(2, 10, 22, 0.98);
+  border: 2px solid rgba(0, 255, 214, 0.85);
+  box-shadow:
+    0 28px 80px rgba(0, 0, 0, 0.95),
+    0 0 50px rgba(0, 255, 214, 0.55);
+}
+
+.subtitle {
+  font-size: 0.98rem;
+  max-width: 520px;
+  color: rgba(225, 229, 238, 0.86);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  margin-top: 14px;
+}
+
+.slide-title {
+  font-size: 2.1rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 32px;
+  color: #ffffff;
+  text-shadow:
+    0 0 14px rgba(0, 0, 0, 0.9),
+    0 0 26px rgba(0, 0, 0, 0.85);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.card {
+  background: radial-gradient(circle at top, rgba(255, 255, 255, 0.06), transparent 55%),
+    rgba(10, 14, 29, 0.96);
+  border-radius: 18px;
+  padding: 20px 18px 22px;
+  border: 2px solid rgba(0, 255, 214, 0.8);
+  box-shadow:
+    0 26px 52px rgba(0, 0, 0, 0.95),
+    0 0 42px rgba(0, 255, 214, 0.24);
+  position: relative;
+  overflow: hidden;
+  transform-origin: center;
+  transform: translateY(12px) scale(0.96);
+  opacity: 0;
+}
+
+.slide.active .card {
+  animation: cardIn 0.7s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
+
+.slide.active .card:nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.slide.active .card:nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background:
+    radial-gradient(circle at 0 0, rgba(0, 255, 214, 0.45), transparent 50%),
+    radial-gradient(circle at 100% 0, rgba(255, 255, 255, 0.9), transparent 55%);
+  opacity: 0;
+  mix-blend-mode: screen;
+  transition: opacity 0.45s ease;
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+  font-size: 1.6rem;
+  background: radial-gradient(circle at 30% 0, rgba(255, 255, 255, 0.95), transparent 55%),
+    rgba(8, 14, 32, 0.98);
+  border: 1px solid rgba(176, 182, 196, 0.95);
+  box-shadow:
+    0 16px 32px rgba(0, 0, 0, 0.95),
+    0 0 28px rgba(0, 0, 0, 0.9);
+}
+
+.card h3 {
+  font-size: 1.05rem;
+  margin-bottom: 6px;
+  color: #ffffff;
+}
+
+.card p {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: rgba(219, 222, 231, 0.9);
+}
+
+.intro-layout {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.intro-text p {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: rgba(230, 233, 242, 0.95);
+  background: rgba(8, 14, 32, 0.96);
+  padding: 18px 20px;
+  border-radius: 16px;
+  border: 2px solid rgba(0, 255, 214, 0.8);
+  box-shadow:
+    0 26px 50px rgba(0, 0, 0, 0.96),
+    0 0 40px rgba(0, 0, 0, 0.9);
+}
+
+/* Slide 4 – Figure card */
+.figure-card {
+  background: radial-gradient(circle at top, rgba(255, 255, 255, 0.04), transparent 65%),
+    rgba(5, 10, 26, 0.96);
+  border-radius: 22px;
+  border: 2px solid rgba(0, 255, 214, 0.8);
+  box-shadow:
+    0 30px 60px rgba(0, 0, 0, 0.96),
+    0 0 40px rgba(0, 255, 214, 0.25);
+  padding: 22px 26px 20px;
+  max-width: 780px;
+}
+
+.figure-visual {
+  position: relative;
+  border-radius: 18px;
+  border: 2px dashed rgba(0, 255, 214, 0.65);
+  padding: 18px 16px;
+  margin-bottom: 14px;
+  background: radial-gradient(circle at 10% 0, rgba(255, 255, 255, 0.12), transparent 60%),
+    rgba(3, 8, 21, 0.96);
+}
+
+.figure-label {
+  position: absolute;
+  top: 10px;
+  left: 14px;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(227, 244, 241, 0.96);
+}
+
+.figure-image-placeholder {
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: rgba(210, 230, 228, 0.92);
+}
+
+.figure-icon {
+  font-size: 2.4rem;
+}
+.npn{
+  height: 200px;
+}
+.figure-text {
+  font-size: 0.92rem;
+  /* size: 100px; */
+  width: 700px;
+  height: 200px;
+  border-radius: 10px;
+
+}
+.figure-text1 {
+  font-size: 0.92rem;
+  /* size: 100px; */
+  width: 350px;
+  height: 150px;
+  border-radius: 10px;
+  padding-left: 300px;
+
+}
+.img {
+  width: 100px;
+  height: 100px;
+}
+
+.figure-caption {
+  font-size: 0.88rem;
+  color: rgba(214, 226, 234, 0.9);
+  margin-top: 2px;
+}
+
+/* Slide 5 – Styled table */
+.table-wrapper {
+  margin-top: 10px;
+  background: rgba(5, 9, 24, 0.96);
+  border-radius: 18px;
+  border: 2px solid rgba(0, 255, 214, 0.8);
+  box-shadow:
+    0 26px 52px rgba(0, 0, 0, 0.96),
+    0 0 38px rgba(0, 255, 214, 0.22);
+  padding: 14px 18px;
+  overflow: hidden;
+}
+
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.spec-table thead {
+  background: linear-gradient(90deg, rgba(0, 255, 214, 0.15), rgba(0, 163, 138, 0.35));
+}
+
+.spec-table th,
+.spec-table td {
+  padding: 10px 14px;
+  text-align: left;
+}
+
+.spec-table th {
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+
+.spec-table tbody tr:nth-child(even) {
+  background: rgba(9, 16, 32, 0.9);
+}
+
+.spec-table tbody tr:nth-child(odd) {
+  background: rgba(5, 10, 24, 0.9);
+}
+
+.spec-table td {
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.th-icon {
+  margin-right: 6px;
+}
+
+.bullet-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-right: 6px;
+  background: radial-gradient(circle, #00ffd6 0, #007f6a 70%);
+}
+
+/* Body paragraph for analysis slides */
+.body-paragraph {
+  max-width: 760px;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: rgba(229, 233, 244, 0.95);
+  margin-bottom: 18px;
+}
+
+/* Slide 6 – formula grid */
+.formula-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.formula-card {
+  background: radial-gradient(circle at top, rgba(255, 255, 255, 0.06), transparent 65%),
+    rgba(7, 11, 26, 0.98);
+  border-radius: 14px;
+  border: 2px solid rgba(0, 255, 214, 0.75);
+  padding: 10px 10px 11px;
+  box-shadow:
+    0 18px 36px rgba(0, 0, 0, 0.96),
+    0 0 26px rgba(0, 255, 214, 0.18);
+  font-size: 0.82rem;
+}
+
+.formula-icon {
+  font-size: 1.2rem;
+  margin-bottom: 4px;
+  display: inline-block;
+}
+
+.formula-card p {
+  color: rgba(227, 235, 244, 0.96);
+}
+
+/* Slide 7 – summary values */
+.summary-layout {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.summary-list {
+  list-style: none;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: rgba(229, 233, 244, 0.95);
+}
+
+.summary-list li + li {
+  margin-top: 4px;
+}
+
+.summary-image-box {
+  border-radius: 18px;
+  border: 2px solid rgba(0, 255, 214, 0.8);
+  background: radial-gradient(circle at top, rgba(255, 255, 255, 0.06), transparent 60%),
+    rgba(7, 11, 26, 0.98);
+  box-shadow:
+    0 24px 48px rgba(0, 0, 0, 0.96),
+    0 0 34px rgba(0, 255, 214, 0.22);
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.summary-image-icon {
+  font-size: 2.1rem;
+  margin-bottom: 8px;
+}
+
+.summary-image-text {
+  font-size: 0.9rem;
+  color: rgba(225, 231, 242, 0.96);
+}
+
+/* Slide 8 – Steady-state operation boxes */
+.text-box-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.text-box {
+  border-radius: 16px;
+  border: 2px solid rgba(0, 255, 214, 0.8);
+  background: radial-gradient(circle at top, rgba(255, 255, 255, 0.05), transparent 55%),
+    rgba(8, 13, 30, 0.98);
+  padding: 12px 14px 14px;
+  box-shadow:
+    0 22px 44px rgba(0, 0, 0, 0.96),
+    0 0 30px rgba(0, 255, 214, 0.18);
+  font-size: 0.88rem;
+}
+
+.text-box-icon {
+  font-size: 1.3rem;
+  margin-bottom: 6px;
+}
+
+.text-box h3 {
+  font-size: 0.96rem;
+  margin-bottom: 4px;
+}
+
+.text-box p {
+  color: rgba(220, 228, 240, 0.96);
+}
+
+.formula-strip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 999px;
+  border: 2px solid rgba(0, 255, 214, 0.82);
+  padding: 8px 16px 9px;
+  background: radial-gradient(circle at 0 0, rgba(255, 255, 255, 0.1), transparent 60%),
+    rgba(4, 9, 24, 0.98);
+  font-size: 0.9rem;
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.96),
+    0 0 30px rgba(0, 255, 214, 0.2);
+}
+
+.formula-strip-icon {
+  font-size: 1.3rem;
+}
+
+/* Slide 9 – vertical cards layout */
+.vertical-card-column {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.vertical-card {
+  border-radius: 18px;
+  border: 2px solid rgba(0, 255, 214, 0.8);
+  background: radial-gradient(circle at left top, rgba(255, 255, 255, 0.05), transparent 60%),
+    rgba(7, 11, 26, 0.98);
+  padding: 14px 16px 15px;
+  box-shadow:
+    0 24px 48px rgba(0, 0, 0, 0.96),
+    0 0 36px rgba(0, 255, 214, 0.2);
+}
+
+.vertical-icon {
+  font-size: 1.4rem;
+  margin-bottom: 6px;
+}
+
+.vertical-card h3 {
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+
+.vertical-card ul {
+  list-style: none;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: rgba(226, 232, 243, 0.96);
+}
+
+.vertical-card li + li {
+  margin-top: 2px;
+}
+
+/* Slide 10 – failure mechanisms with big avatars */
+.failure-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 22px;
+}
+
+.failure-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.failure-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 3px solid rgba(0, 255, 214, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 30% 0, rgba(255, 255, 255, 0.9), transparent 60%),
+    rgba(4, 10, 24, 0.98);
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.96),
+    0 0 34px rgba(0, 255, 214, 0.4);
+  flex-shrink: 0;
+}
+
+.failure-avatar span {
+  font-size: 1.6rem;
+}
+
+.failure-text h3 {
+  font-size: 0.98rem;
+  margin-bottom: 4px;
+}
+
+.failure-text p {
+  font-size: 0.88rem;
+  color: rgba(225, 231, 242, 0.96);
+}
+
+/* Slide 11 – Thank you animation */
+.thankyou-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.thankyou-orbit {
+  position: relative;
+  width: 260px;
+  height: 260px;
+}
+
+.thankyou-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid rgba(0, 255, 214, 0.85);
+  box-shadow:
+    0 0 32px rgba(0, 255, 214, 0.65),
+    0 0 18px rgba(0, 0, 0, 0.85);
+}
+
+.thankyou-ring--outer {
+  animation: thankRingPulse 3.2s ease-in-out infinite;
+}
+
+.thankyou-ring--inner {
+  inset: 26px;
+  border-width: 2px;
+  animation: thankRingPulseInner 3.2s ease-in-out infinite;
+}
+
+.thankyou-core {
+  position: absolute;
+  inset: 54px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 20% 0, rgba(255, 255, 255, 0.9), transparent 55%),
+    radial-gradient(circle at 50% 60%, rgba(0, 255, 214, 0.35), rgba(3, 10, 24, 1));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow:
+    0 26px 52px rgba(0, 0, 0, 0.96),
+    0 0 40px rgba(0, 255, 214, 0.6);
+  animation: thankCoreFloat 3.2s ease-in-out infinite;
+}
+
+.thankyou-icon {
+  font-size: 2rem;
+  margin-bottom: 6px;
+}
+
+.thankyou-title {
+  font-size: 1.4rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.thankyou-subtitle {
+  font-size: 0.86rem;
+  max-width: 180px;
+  color: rgba(226, 234, 244, 0.96);
+}
+
+@keyframes thankRingPulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.7;
+  }
+  40% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.9);
+    opacity: 0.7;
+  }
+}
+
+@keyframes thankRingPulseInner {
+  0% {
+    transform: scale(1.02);
+    opacity: 0.7;
+  }
+  40% {
+    transform: scale(0.96);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.02);
+    opacity: 0.7;
+  }
+}
+
+@keyframes thankCoreFloat {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.intro-avatar-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.avatar-orbit {
+  position: relative;
+  width: 210px;
+  height: 210px;
+}
+
+.avatar-image {
+  position: absolute;
+  inset: 24px;
+  border-radius: 50%;
+  background-image:
+    radial-gradient(circle at 10% 0, rgba(255, 255, 255, 0.25), transparent 55%),
+    repeating-radial-gradient(circle at 50% 50%, #050814 0, #050814 2px, #0a1123 2px, #0a1123 4px),
+    linear-gradient(135deg, #141c33, #353f55);
+  filter: grayscale(0.05) contrast(1.15);
+  box-shadow:
+    0 22px 46px rgba(0, 0, 0, 0.96),
+    0 0 40px rgba(0, 0, 0, 0.9);
+  overflow: hidden;
+}
+
+.avatar-split {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid rgba(0, 255, 214, 0.95);
+  box-shadow:
+    0 0 28px rgba(0, 255, 214, 0.55),
+    0 0 14px rgba(0, 0, 0, 0.85);
+  clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%);
+  background: radial-gradient(circle at 0 0, rgba(0, 255, 214, 0.25), transparent 60%);
+}
+
+/* Subtle fade-up for welcome heading + subtitle */
+.slide[data-slide="1"] .slide-inner {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: heroFadeIn 1.1s cubic-bezier(0.19, 1, 0.22, 1) 0.2s forwards;
+}
+
+@keyframes heroFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Fade-in on slide indicators and controls */
+.controls {
+  animation: controlsFade 0.9s ease-out 0.4s forwards;
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+@keyframes controlsFade {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.avatar-split--right {
+  clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%);
+  transform-origin: 50% 50%;
+}
+
+.avatar-split--left {
+  transform-origin: 50% 50%;
+}
+
+.slide.active .avatar-orbit {
+  animation: orbitPulse 2.2s ease-out forwards;
+}
+
+.slide.active .avatar-split--left {
+  animation: splitLeft 1.4s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
+
+.slide.active .avatar-split--right {
+  animation: splitRight 1.4s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
+
+@keyframes splitLeft {
+  0% {
+    transform: translateX(-90px) rotate(-18deg);
+    opacity: 0;
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(0) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes splitRight {
+  0% {
+    transform: translateX(90px) rotate(18deg);
+    opacity: 0;
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(0) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes orbitPulse {
+  0% {
+    transform: scale(0.86);
+  }
+  70% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.controls {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  z-index: 5;
+}
+
+.control-btn {
+  border-radius: 999px;
+  border: 2px solid rgba(0, 255, 214, 0.85);
+  padding: 6px 14px;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  background: rgba(9, 14, 30, 0.96);
+  color: rgba(238, 241, 248, 0.98);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.96),
+    0 0 24px rgba(0, 0, 0, 0.9);
+  transition:
+    background 0.25s ease,
+    transform 0.18s ease,
+    box-shadow 0.25s ease;
+}
+
+.control-btn:hover {
+  background: rgba(13, 20, 40, 1);
+  transform: translateY(-1px);
+  box-shadow:
+    0 18px 46px rgba(0, 0, 0, 0.96),
+    0 0 30px rgba(0, 0, 0, 0.9);
+}
+
+.control-btn:active {
+  transform: translateY(0);
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.96),
+    0 0 20px rgba(0, 0, 0, 0.9);
+}
+
+.dots {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  border: 2px solid rgba(0, 255, 214, 0.85);
+  background: rgba(9, 14, 30, 0.98);
+  cursor: pointer;
+  box-shadow: 0 0 16px rgba(0, 0, 0, 0.9);
+  transition:
+    background 0.25s ease,
+    transform 0.22s ease,
+    width 0.22s ease,
+    border-color 0.22s ease;
+}
+
+.dot.active {
+  width: 28px;
+  background: linear-gradient(90deg, #f5f5f7, #c4c8d3);
+  border-color: rgba(200, 204, 214, 1);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 900px) {
+  .presentation-container {
+    width: 100vw;
+    height: 100vh;
+    border-radius: 0;
+  }
+
+  .page-border {
+    display: none;
+  }
+
+  .slide {
+    padding: 72px 24px 96px;
+  }
+
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .intro-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .formula-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .summary-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .text-box-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .failure-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+
